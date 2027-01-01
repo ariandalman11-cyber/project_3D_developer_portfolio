@@ -34,9 +34,11 @@ export default function Services({ onBook }) {
         </ul>
 
         <aside className="service-preview reveal" aria-hidden="true">
-          <img key={current.image} src={current.image} alt="" />
+          <div className="service-preview-frame">
+            <img key={current.image} src={current.image} alt="" />
+          </div>
           <div>
-            <p>{current.name}</p>
+            <p key={current.id}>{current.name}</p>
             <span>
               {current.duration} · ${current.price}
             </span>

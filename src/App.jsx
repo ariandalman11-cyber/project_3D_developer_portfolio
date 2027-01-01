@@ -13,12 +13,14 @@ import Visit from "./components/Visit.jsx";
 import Booking from "./components/Booking.jsx";
 import Footer from "./components/Footer.jsx";
 import { usePrefersReducedMotion } from "./hooks/usePrefersReducedMotion.js";
+import { useScrollMotion } from "./hooks/useScrollMotion.js";
 
 export default function App() {
   const reduced = usePrefersReducedMotion();
   const [ready, setReady] = useState(reduced);
   const [selectedService, setSelectedService] = useState("");
   const lenisRef = useRef(null);
+  useScrollMotion(reduced, ready);
 
   const onLoaderDone = useCallback(() => setReady(true), []);
 
@@ -30,7 +32,7 @@ export default function App() {
   useEffect(() => {
     if (reduced) return undefined;
     const lenis = new Lenis({
-      duration: 1.12,
+      duration: 1.28,
       smoothWheel: true,
       touchMultiplier: 1.1,
     });
@@ -54,19 +56,21 @@ export default function App() {
       nodes.forEach((node) => node.classList.add("is-in"));
       return undefined;
     }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-in");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.16, rootMargin: "0px 0px -8% 0px" }
-    );
-    nodes.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
+    const revealVisible = () => {
+      const limit = window.innerHeight * 0.92;
+      nodes.forEach((node) => {
+        if (node.classList.contains("is-in")) return;
+        const rect = node.getBoundingClientRect();
+        if (rect.top < limit && rect.bottom > 0) node.classList.add("is-in");
+      });
+    };
+    revealVisible();
+    window.addEventListener("scroll", revealVisible, { passive: true });
+    window.addEventListener("resize", revealVisible);
+    return () => {
+      window.removeEventListener("scroll", revealVisible);
+      window.removeEventListener("resize", revealVisible);
+    };
   }, [reduced, ready]);
 
   const onNavigate = useCallback(
@@ -98,6 +102,9 @@ export default function App() {
       <Loader reduced={reduced} onDone={onLoaderDone} />
       <Cursor reduced={reduced} />
       <div className="grain" aria-hidden="true" />
+      <div className="scroll-progress" aria-hidden="true">
+        <span />
+      </div>
       <Nav ready={ready} onNavigate={onNavigate} />
       <main>
         <Hero ready={ready} reduced={reduced} onNavigate={onNavigate} />

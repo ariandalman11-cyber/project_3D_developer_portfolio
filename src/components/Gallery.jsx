@@ -37,7 +37,9 @@ export default function Gallery() {
       >
         {gallery.map((item) => (
           <figure key={item.src} className="gallery-card reveal">
-            <img src={item.src} alt={item.alt} draggable="false" />
+            <div className="gallery-frame">
+              <img data-parallax="28" src={item.src} alt={item.alt} draggable="false" />
+            </div>
             <figcaption>{item.caption}</figcaption>
           </figure>
         ))}

@@ -4,7 +4,11 @@ export default function Story() {
   return (
     <section className="story" id="story">
       <div className="story-media reveal">
-        <img src="/images/room.jpg" alt="The Fenn & Cole floor, three chairs against brick" />
+        <img
+          data-parallax="42"
+          src="/images/room.jpg"
+          alt="The Fenn & Cole floor, three chairs against brick"
+        />
       </div>
       <div className="story-copy">
         <p className="eyebrow reveal">The shop</p>

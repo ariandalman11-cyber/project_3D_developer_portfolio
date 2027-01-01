@@ -4,15 +4,21 @@ export default function Hero({ ready, reduced, onNavigate }) {
   return (
     <section className={`hero ${ready ? "is-ready" : ""}`} id="top">
       <div className="hero-media">
-        <img src="/images/chair.jpg" alt="A leather barber chair waiting under warm shop light" />
+        <div className="hero-shift" data-parallax="36">
+          <img src="/images/chair.jpg" alt="A leather barber chair waiting under warm shop light" />
+        </div>
         <div className="hero-shade" />
       </div>
 
       <div className="hero-copy">
         <p className="eyebrow">Barbers · {shop.neighborhood}</p>
         <h1>
-          <span>The chair</span>
-          <span>is yours.</span>
+          <span className="clip">
+            <span>The chair</span>
+          </span>
+          <span className="clip">
+            <span>is yours.</span>
+          </span>
         </h1>
         <p className="hero-lead">
           {shop.name} is a neighborhood shop for cuts, fades, beard work, and a proper

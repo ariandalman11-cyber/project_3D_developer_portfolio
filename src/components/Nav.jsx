@@ -59,13 +59,18 @@ export default function Nav({ ready, onNavigate }) {
           <a
             key={link.href}
             href={link.href}
-            style={{ transitionDelay: open ? `${80 + index * 60}ms` : "0ms" }}
+            style={{ transitionDelay: open ? `${140 + index * 80}ms` : "0ms" }}
             onClick={(event) => go(event, link.href)}
           >
             {link.label}
           </a>
         ))}
-        <a className="mobile-book" href="#book" onClick={(event) => go(event, "#book")}>
+        <a
+          className="mobile-book"
+          href="#book"
+          style={{ transitionDelay: open ? "460ms" : "0ms" }}
+          onClick={(event) => go(event, "#book")}
+        >
           Reserve a chair
         </a>
       </div>

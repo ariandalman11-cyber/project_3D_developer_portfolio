@@ -80,13 +80,20 @@ export default function Booking({ selectedService, reduced }) {
     setErrors({});
   };
 
+  const ease = [0.22, 1, 0.36, 1];
   const motionProps = reduced
     ? {}
     : {
-        initial: { opacity: 0, y: 18 },
+        initial: { opacity: 0, y: 28, clipPath: "inset(12% 0 0 0)" },
+        animate: { opacity: 1, y: 0, clipPath: "inset(0% 0 0 0)" },
+        exit: { opacity: 0, y: -16, clipPath: "inset(0 0 18% 0)" },
+        transition: { duration: 0.62, ease },
+      };
+  const rowMotion = reduced
+    ? {}
+    : {
+        initial: { opacity: 0, y: 10 },
         animate: { opacity: 1, y: 0 },
-        exit: { opacity: 0, y: -12 },
-        transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
       };
 
   return (
@@ -110,32 +117,38 @@ export default function Booking({ selectedService, reduced }) {
         <AnimatePresence mode="wait">
           {confirmation ? (
             <motion.div key="confirm" className="confirm" {...motionProps} role="status">
-              <p className="eyebrow">Confirmed</p>
-              <h3>Your chair is held.</h3>
-              <p className="confirm-ref">{confirmation.reference}</p>
+              <motion.p className="eyebrow" {...rowMotion} transition={{ duration: 0.45, delay: 0.08, ease }}>
+                Confirmed
+              </motion.p>
+              <motion.h3 {...rowMotion} transition={{ duration: 0.55, delay: 0.14, ease }}>
+                Your chair is held.
+              </motion.h3>
+              <motion.p className="confirm-ref" {...rowMotion} transition={{ duration: 0.5, delay: 0.22, ease }}>
+                {confirmation.reference}
+              </motion.p>
               <dl>
-                <div>
+                <motion.div {...rowMotion} transition={{ duration: 0.45, delay: 0.3, ease }}>
                   <dt>Guest</dt>
                   <dd>{confirmation.name}</dd>
-                </div>
-                <div>
+                </motion.div>
+                <motion.div {...rowMotion} transition={{ duration: 0.45, delay: 0.38, ease }}>
                   <dt>Service</dt>
                   <dd>
                     {confirmation.serviceName} · ${confirmation.price}
                   </dd>
-                </div>
-                <div>
+                </motion.div>
+                <motion.div {...rowMotion} transition={{ duration: 0.45, delay: 0.46, ease }}>
                   <dt>Barber</dt>
                   <dd>{confirmation.barberName}</dd>
-                </div>
-                <div>
+                </motion.div>
+                <motion.div {...rowMotion} transition={{ duration: 0.45, delay: 0.54, ease }}>
                   <dt>When</dt>
                   <dd>
                     {formatDisplayDate(confirmation.date)}
                     <br />
                     {formatDisplayTime(confirmation.time)}
                   </dd>
-                </div>
+                </motion.div>
               </dl>
               <p className="confirm-note">
                 A demo confirmation for {shop.name}. The shop would write to {confirmation.email} if

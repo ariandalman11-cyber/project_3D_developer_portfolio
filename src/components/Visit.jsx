@@ -25,8 +25,12 @@ export default function Visit() {
       <div className="visit-hours reveal">
         <p className="eyebrow">Hours</p>
         <ul>
-          {hours.map((entry) => (
-            <li key={entry.day} className={entry.day === today ? "is-today" : ""}>
+          {hours.map((entry, index) => (
+            <li
+              key={entry.day}
+              className={entry.day === today ? "is-today" : ""}
+              style={{ "--i": index }}
+            >
               <span>{entry.day}</span>
               <span>{entry.label}</span>
             </li>
