@@ -1,51 +1,61 @@
-import { motion } from "framer-motion";
+import { shop } from "../data.js";
+import ChairSequence from "./ChairSequence.jsx";
 
-import { styles } from "../styles";
-import { ComputersCanvas } from "./canvas";
-
-const Hero = () => {
+export default function Hero({ ready, reduced, onNavigate }) {
   return (
-    <section className={`relative w-full h-screen mx-auto`}>
-      <div
-        className={`absolute inset-0 top-[120px]  max-w-7xl mx-auto ${styles.paddingX} flex flex-row items-start gap-5`}
-      >
-        <div className='flex flex-col justify-center items-center mt-5'>
-          <div className='w-5 h-5 rounded-full bg-[#915EFF]' />
-          <div className='w-1 sm:h-80 h-40 violet-gradient' />
+    <section className={`hero ${ready ? "is-ready" : ""}`} id="top">
+      <div className="hero-media">
+        <div className="hero-shift" data-parallax="36">
+          <img src="/images/room.jpg" alt="The Fenn and Cole floor, warm lamps over the brick wall" />
         </div>
+        <div className="hero-shade" />
+      </div>
 
-        <div>
-          <h1 className={`${styles.heroHeadText} text-white`}>
-            Hi, I'm <span className='text-[#915EFF]'>Adrian</span>
-          </h1>
-          <p className={`${styles.heroSubText} mt-2 text-white-100`}>
-            I develop 3D visuals, user <br className='sm:block hidden' />
-            interfaces and web applications
-          </p>
+      <ChairSequence ready={ready} reduced={reduced} />
+
+      <div className="hero-copy">
+        <p className="eyebrow">Barbers · {shop.neighborhood}</p>
+        <h1>
+          <span className="clip">
+            <span>The chair</span>
+          </span>
+          <span className="clip">
+            <span>is yours.</span>
+          </span>
+        </h1>
+        <p className="hero-lead">
+          {shop.name} is a neighborhood shop for cuts, fades, beard work, and a proper
+          hot-towel shave. Appointments only. No rush in the chair.
+        </p>
+        <div className="hero-actions">
+          <a
+            className="btn btn-brass"
+            href="#book"
+            onClick={(event) => {
+              event.preventDefault();
+              onNavigate("#book");
+            }}
+          >
+            Reserve a chair
+          </a>
+          <a
+            className="btn btn-ghost"
+            href="#services"
+            onClick={(event) => {
+              event.preventDefault();
+              onNavigate("#services");
+            }}
+          >
+            See the menu
+          </a>
         </div>
       </div>
 
-      <ComputersCanvas />
-
-      <div className='absolute xs:bottom-10 bottom-32 w-full flex justify-center items-center'>
-        <a href='#about'>
-          <div className='w-[35px] h-[64px] rounded-3xl border-4 border-secondary flex justify-center items-start p-2'>
-            <motion.div
-              animate={{
-                y: [0, 24, 0],
-              }}
-              transition={{
-                duration: 1.5,
-                repeat: Infinity,
-                repeatType: "loop",
-              }}
-              className='w-3 h-3 rounded-full bg-secondary mb-1'
-            />
-          </div>
-        </a>
+      <div className="hero-foot">
+        <span>927 N California Ave</span>
+        <span>Tue–Sun</span>
+        <span className={reduced ? "" : "hero-scroll"}>Scroll</span>
       </div>
     </section>
   );
-};
-
-export default Hero;
+}
