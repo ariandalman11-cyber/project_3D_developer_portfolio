@@ -1,14 +1,17 @@
 import { shop } from "../data.js";
+import ChairSequence from "./ChairSequence.jsx";
 
 export default function Hero({ ready, reduced, onNavigate }) {
   return (
     <section className={`hero ${ready ? "is-ready" : ""}`} id="top">
       <div className="hero-media">
         <div className="hero-shift" data-parallax="36">
-          <img src="/images/chair.jpg" alt="A leather barber chair waiting under warm shop light" />
+          <img src="/images/room.jpg" alt="The Fenn and Cole floor, warm lamps over the brick wall" />
         </div>
         <div className="hero-shade" />
       </div>
+
+      <ChairSequence ready={ready} reduced={reduced} />
 
       <div className="hero-copy">
         <p className="eyebrow">Barbers · {shop.neighborhood}</p>
